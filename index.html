@@ -1,0 +1,536 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Cara Black - Attorney & Notary | Legal Consulting Services</title>
+    <style>
+        /* Balgin Font Face Declarations - Add your font file paths here */
+        @font-face {
+            font-family: 'balgin';
+            src: url('fonts/balgin.woff2') format('woff2'),
+                 url('fonts/balgin.woff') format('woff');
+            font-weight: normal;
+            font-style: normal;
+        }
+        @font-face {
+            font-family: 'balgin';
+            src: url('fonts/balgin-italic.woff2') format('woff2'),
+                 url('fonts/balgin-italic.woff') format('woff');
+            font-weight: normal;
+            font-style: italic;
+        }
+        @font-face {
+            font-family: 'balgin';
+            src: url('fonts/balgin-condensed.woff2') format('woff2'),
+                 url('fonts/balgin-condensed.woff') format('woff');
+            font-weight: normal;
+            font-stretch: condensed;
+        }
+        @font-face {
+            font-family: 'balgin';
+            src: url('fonts/balgin-expanded.woff2') format('woff2'),
+                 url('fonts/balgin-expanded.woff') format('woff');
+            font-weight: normal;
+            font-stretch: expanded;
+        }
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        :root {
+            --primary-color: #000000;
+            --accent-color: #000000;
+            --highlight-color: #000000;
+            --text-color: #000000;
+            --text-light: #333333;
+            --bg-light: #ffffff;
+            --white: #ffffff;
+            --black: #000000;
+            --border-color: #000000;
+        }
+
+        body {
+            font-family: 'balgin', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, 'Helvetica Neue', Arial, sans-serif;
+            line-height: 1.6;
+            color: var(--text-color);
+            overflow-x: hidden;
+            background-color: #ffffff;
+            background-image: 
+                repeating-linear-gradient(45deg, transparent, transparent 35px, rgba(0,0,0,0.03) 35px, rgba(0,0,0,0.03) 70px),
+                repeating-linear-gradient(-45deg, transparent, transparent 35px, rgba(0,0,0,0.03) 35px, rgba(0,0,0,0.03) 70px);
+            background-size: 100px 100px;
+        }
+
+        /* Header */
+        header {
+            background: var(--black);
+            color: var(--white);
+            padding: 2rem 0;
+            position: sticky;
+            top: 0;
+            z-index: 1000;
+            box-shadow: 0 2px 10px rgba(0,0,0,0.2);
+        }
+
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 2rem;
+        }
+
+        .header-content {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            flex-wrap: wrap;
+        }
+
+        .logo {
+            font-size: 1.8rem;
+            font-weight: 700;
+            letter-spacing: 1px;
+        }
+
+        .tagline {
+            font-size: 0.95rem;
+            opacity: 0.9;
+            margin-top: 0.3rem;
+        }
+
+        nav ul {
+            list-style: none;
+            display: flex;
+            gap: 2rem;
+            flex-wrap: wrap;
+        }
+
+        nav a {
+            color: var(--white);
+            text-decoration: none;
+            font-weight: 500;
+            transition: opacity 0.3s;
+        }
+
+        nav a:hover {
+            opacity: 0.8;
+        }
+
+        /* Hero Section */
+        .hero {
+            background-color: #f5f5f5;
+            color: #000;
+            padding: 6rem 0;
+            text-align: center;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .hero-graphic {
+            position: absolute;
+            bottom: 0;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 100%;
+            max-width: 800px;
+            height: 400px;
+            opacity: 0.15;
+            z-index: 0;
+        }
+
+        .hero .container {
+            position: relative;
+            z-index: 1;
+        }
+
+        .hero h1 {
+            font-size: 3.5rem;
+            margin-bottom: 1rem;
+            font-weight: 700;
+            color: #000;
+        }
+
+        .hero p {
+            font-size: 1.3rem;
+            max-width: 700px;
+            margin: 0 auto;
+            color: #000;
+        }
+
+        /* Sections */
+        section {
+            padding: 5rem 0;
+            background-color: #ffffff;
+            position: relative;
+        }
+
+        section:nth-child(even) {
+            background-color: #f5f5f5;
+        }
+
+        .section-title {
+            text-align: center;
+            font-size: 2.5rem;
+            margin-bottom: 3rem;
+            color: var(--black);
+            font-weight: 700;
+        }
+
+        /* Services Grid */
+        .services-grid {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 2rem;
+            margin-top: 3rem;
+        }
+
+        .service-card.full-width {
+            grid-column: span 3;
+        }
+
+        @media (max-width: 1024px) {
+            .services-grid {
+                grid-template-columns: repeat(2, 1fr);
+            }
+            .service-card.full-width {
+                grid-column: span 2;
+            }
+        }
+
+        .service-card {
+            background: var(--white);
+            padding: 2rem;
+            border-radius: 10px;
+            box-shadow: 0 4px 6px rgba(0,0,0,0.1);
+            transition: transform 0.3s, box-shadow 0.3s;
+            border-top: 4px solid var(--black);
+            border: 1px solid var(--border-color);
+        }
+
+        .service-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 8px 15px rgba(0,0,0,0.15);
+        }
+
+        .service-card h3 {
+            color: var(--black);
+            font-size: 1.5rem;
+            margin-bottom: 1rem;
+            font-weight: 600;
+        }
+
+        .service-card ul {
+            list-style: none;
+            margin-top: 1rem;
+        }
+
+        .service-card ul li {
+            padding: 0.5rem 0;
+            padding-left: 1.5rem;
+            position: relative;
+            color: var(--text-light);
+        }
+
+        .service-card ul li:before {
+            content: "→";
+            position: absolute;
+            left: 0;
+            color: var(--black);
+            font-weight: bold;
+        }
+
+        /* About Section */
+        .about-content {
+            max-width: 800px;
+            margin: 0 auto;
+            text-align: center;
+            font-size: 1.1rem;
+            line-height: 1.8;
+            color: var(--text-light);
+        }
+
+        /* Contact Section */
+        .contact-info {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 2rem;
+            margin-top: 3rem;
+        }
+
+        .contact-item {
+            text-align: center;
+            padding: 2rem;
+            background: var(--white);
+            border-radius: 10px;
+            box-shadow: 0 4px 6px rgba(0,0,0,0.1);
+        }
+
+        .contact-item h3 {
+            color: var(--black);
+            margin-bottom: 1rem;
+            font-size: 1.2rem;
+        }
+
+        .contact-item p {
+            color: var(--text-light);
+        }
+
+        /* Footer */
+        footer {
+            background: var(--black);
+            color: var(--white);
+            text-align: center;
+            padding: 2rem 0;
+        }
+
+        /* Responsive */
+        @media (max-width: 768px) {
+            .hero h1 {
+                font-size: 2.5rem;
+            }
+
+            .hero p {
+                font-size: 1.1rem;
+            }
+
+            .section-title {
+                font-size: 2rem;
+            }
+
+            nav ul {
+                gap: 1rem;
+                margin-top: 1rem;
+            }
+
+            .header-content {
+                flex-direction: column;
+                text-align: center;
+            }
+
+            .services-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .service-card.full-width {
+                grid-column: span 1;
+            }
+        }
+
+        /* Smooth Scroll */
+        html {
+            scroll-behavior: smooth;
+        }
+    </style>
+</head>
+<body>
+    <header>
+        <div class="container">
+            <div class="header-content">
+                <div>
+                    <div class="logo">Cara Black</div>
+                    <div class="tagline">Attorney & Notary</div>
+                </div>
+                <nav>
+                    <ul>
+                        <li><a href="#services">Services</a></li>
+                        <li><a href="#about">About</a></li>
+                        <li><a href="#contact">Contact</a></li>
+                    </ul>
+                </nav>
+            </div>
+        </div>
+    </header>
+
+    <section class="hero">
+        <svg class="hero-graphic" viewBox="0 0 1080 925" xmlns="http://www.w3.org/2000/svg" preserveAspectRatio="xMidYMid meet">
+            <g transform="translate(0.000000,925.000000) scale(0.100000,-0.100000)" fill="#000000" stroke="none">
+                <path d="M5350 7861 c-82 -27 -160 -101 -205 -196 -25 -52 -29 -75 -33 -171
+                -5 -130 8 -186 65 -282 39 -66 148 -184 214 -232 29 -20 35 -30 26 -39 -8 -8
+                -8 -11 2 -11 7 0 9 -5 5 -11 -5 -8 -9 -8 -14 1 -5 8 -27 -3 -71 -33 -35 -25
+                -100 -66 -144 -93 -89 -52 -538 -281 -710 -361 -60 -29 -171 -81 -245 -116
+                -74 -35 -270 -124 -435 -197 -165 -73 -412 -184 -550 -248 -256 -117 -497
+                -205 -549 -200 -23 2 -32 10 -39 33 -19 55 -105 189 -162 253 -57 63 -225 192
+                -202 156 3 -6 -22 -9 -61 -8 -37 1 -74 -2 -84 -7 -9 -5 -25 -28 -37 -52 -67
+                -139 34 -316 232 -406 48 -22 133 -42 171 -40 19 1 18 2 -4 9 -17 6 1 8 52 6
+                73 -2 108 -15 108 -38 0 -6 -26 -45 -59 -88 -67 -90 -97 -149 -139 -275 -32
+                -97 -41 -126 -127 -400 -31 -99 -62 -198 -70 -220 -25 -73 -233 -717 -285
+                -885 -29 -91 -80 -255 -115 -365 -124 -390 -154 -490 -161 -528 -5 -31 -13
+                -41 -35 -49 -39 -13 -53 -58 -34 -104 47 -112 241 -332 377 -427 165 -116 350
+                -181 590 -206 222 -24 480 51 663 191 121 93 276 296 305 399 11 38 2 89 -15
+                89 -7 0 -15 7 -18 14 -5 12 -20 14 -75 9 -80 -7 -101 7 -50 33 40 20 49 33 39
+                53 -5 9 -11 30 -15 46 -7 29 -7 29 8 10 8 -11 16 -29 16 -40 0 -14 3 -16 11
+                -8 14 14 -8 136 -22 127 -5 -3 -8 5 -7 18 2 33 -23 157 -33 164 -5 3 -9 15 -9
+                28 0 24 -86 390 -139 591 -18 66 -50 190 -72 275 -114 439 -299 1044 -431
+                1408 -39 107 -34 125 34 148 29 9 107 38 173 65 66 26 171 64 233 84 80 27
+                110 40 100 47 -9 6 -6 7 9 3 23 -6 95 14 88 24 -2 3 7 7 18 7 12 1 144 43 292
+                93 386 132 749 229 1007 271 142 22 473 29 509 10 52 -28 49 104 49 -2237 0
+                -2036 -3 -2369 -20 -2358 -4 2 -7 -1 -7 -8 -1 -15 -21 -135 -27 -162 -2 -11
+                -5 -26 -5 -33 -1 -7 -5 -10 -11 -7 -10 6 -11 5 -15 -32 -1 -13 -14 -40 -29
+                -61 -14 -21 -26 -43 -26 -50 0 -6 -9 -16 -20 -22 -11 -6 -20 -16 -20 -24 0
+                -18 -124 -107 -190 -137 l-55 -24 -2432 -3 c-2047 -2 -2433 -5 -2433 -16 0 -8
+                10 -16 23 -20 44 -11 4819 -7 4862 5 143 40 339 203 319 265 -4 14 -3 15 3 6
+                8 -11 12 -11 19 0 20 26 63 155 83 250 21 97 21 101 21 2371 l0 2274 -36 35
+                c-45 46 -94 58 -226 58 -135 0 -230 -12 -473 -61 -303 -60 -457 -104 -969
+                -273 -258 -86 -471 -154 -473 -152 -5 4 227 110 502 229 781 338 1569 731
+                1761 878 28 21 53 39 57 39 3 0 41 -22 84 -49 115 -71 451 -264 668 -383 345
+                -190 1219 -638 1244 -638 5 0 12 -4 16 -10 7 -12 -30 -1 -375 114 -345 114
+                -531 166 -755 211 -222 44 -418 65 -596 65 -161 0 -191 -9 -229 -72 -20 -33
+                -20 -55 -20 -2253 0 -2125 3 -2332 29 -2418 64 -209 92 -264 181 -354 63 -64
+                193 -133 256 -136 21 -1 1116 0 2432 1 2108 2 2392 4 2392 17 0 13 -285 15
+                -2407 17 -2251 3 -2411 4 -2458 20 -123 42 -220 135 -282 268 -43 93 -51 115
+                -70 210 -16 79 -17 256 -20 2342 l-3 2257 32 30 33 31 123 0 c168 0 279 -13
+                538 -65 348 -69 702 -173 1189 -347 297 -106 457 -173 497 -206 34 -28 68 -91
+                68 -124 0 -13 -14 -70 -31 -128 -45 -153 -55 -185 -82 -285 -14 -49 -37 -130
+                -52 -180 -38 -126 -85 -291 -140 -490 -26 -93 -63 -224 -82 -290 -19 -66 -43
+                -151 -53 -190 -10 -38 -28 -104 -39 -145 -143 -513 -230 -866 -231 -931 0 -34
+                -3 -37 -33 -43 -18 -3 -48 -20 -66 -37 -29 -26 -33 -35 -28 -64 15 -89 165
+                -279 306 -386 87 -67 247 -143 366 -176 92 -25 115 -27 295 -27 190 -1 198 0
+                315 32 222 60 394 161 565 332 120 120 160 183 144 227 -6 15 -16 27 -22 26
+                -7 -2 -11 0 -11 5 5 32 -1 35 -76 28 -70 -6 -75 -5 -75 12 0 11 7 25 15 32 9
+                7 14 15 11 17 -2 2 0 19 5 37 7 26 2 62 -27 172 -20 76 -47 184 -60 239 -65
+                266 -239 872 -352 1225 -17 52 -45 145 -62 205 -17 61 -58 193 -91 295 -32
+                102 -74 250 -94 330 -32 135 -57 323 -47 361 3 12 31 23 97 39 103 23 202 68
+                197 88 -1 8 2 11 9 7 6 -4 24 5 40 21 31 30 40 55 12 33 -16 -13 -17 -12 -5 3
+                8 10 19 16 25 15 15 -3 56 100 57 140 0 60 -28 110 -74 133 -58 27 -92 25
+                -164 -11 -108 -53 -207 -196 -233 -334 -7 -33 -15 -64 -20 -69 -11 -13 -259
+                11 -355 34 -100 24 -311 96 -424 144 -165 72 -1056 539 -1390 729 -157 89
+                -437 254 -508 300 l-63 40 69 71 c81 84 123 143 165 234 30 64 31 72 32 202 0
+                127 -2 138 -27 191 -59 119 -177 200 -301 205 -40 2 -83 0 -97 -5z m155 -21
+                c12 -5 -23 -8 -90 -8 -67 0 -102 3 -90 8 11 5 52 9 90 9 39 0 79 -4 90 -9z
+                m71 -62 c136 -67 194 -274 129 -459 -14 -40 -32 -80 -40 -89 -8 -9 -15 -20
+                -15 -24 0 -23 -164 -216 -184 -216 -19 0 -173 146 -215 204 -20 28 -50 80 -66
+                116 -25 56 -29 77 -29 155 0 76 4 100 27 156 29 69 83 141 120 161 66 35 199
+                33 273 -4z m-423 -1545 c-23 -2 -64 -2 -90 0 -26 2 -7 3 42 3 50 0 71 -1 48
+                -3z m3490 -121 c15 -1 27 -5 27 -9 0 -5 -32 -6 -72 -5 -39 2 -66 7 -59 11 11
+                7 29 8 104 3z m1 -34 c33 -14 39 -37 31 -101 -8 -58 -20 -81 -78 -144 -27 -29
+                -48 -43 -66 -43 -18 0 -22 -3 -12 -9 17 -11 -23 -24 -131 -44 l-78 -15 0 24
+                c0 34 46 151 81 206 68 105 179 161 253 126z m-6326 -25 c57 -27 168 -139 230
+                -232 115 -173 112 -182 -65 -161 -99 11 -165 42 -239 112 -69 65 -89 115 -81
+                205 4 48 10 70 23 80 25 18 89 16 132 -4z m6402 -56 c0 -34 -4 -67 -8 -74 -4
+                -6 -7 24 -7 67 0 43 3 76 8 73 4 -2 7 -32 7 -66z m-6589 -43 c-7 -51 -9 -53
+                -10 -19 0 22 2 50 5 63 11 41 14 17 5 -44z m6560 -77 c-10 -9 -11 -8 -5 6 3
+                10 9 15 12 12 3 -3 0 -11 -7 -18z m-5311 -77 c-8 -5 -19 -10 -25 -10 -5 0 -3
+                5 5 10 8 5 20 10 25 10 6 0 3 -5 -5 -10z m4516 -96 c65 -14 172 -28 237 -31
+                l117 -6 0 -41 c0 -161 39 -321 210 -876 22 -69 73 -240 115 -380 42 -140 80
+                -264 85 -275 18 -38 201 -703 279 -1015 48 -191 55 -229 46 -280 l-7 -40 -804
+                0 c-759 0 -804 1 -804 18 0 9 18 89 41 177 22 88 44 178 49 200 10 44 46 179
+                109 410 28 100 40 162 37 185 -4 24 -3 29 3 15 7 -17 9 -16 19 15 6 19 15 53
+                21 75 5 22 21 81 36 130 25 84 41 143 80 290 15 58 45 159 71 240 7 22 27 94
+                45 160 17 66 47 172 65 235 148 506 157 550 121 616 -38 73 -126 130 -279 182
+                -32 10 -55 22 -51 26 4 3 14 4 23 1 10 -3 71 -17 136 -31z m464 12 c0 -2 -9
+                -6 -20 -9 -11 -3 -18 -1 -14 4 5 9 34 13 34 5z m-5583 -52 c-3 -3 -12 -4 -19
+                -1 -8 3 -5 6 6 6 11 1 17 -2 13 -5z m5490 -36 c-3 -8 -6 -5 -6 6 -1 11 2 17 5
+                13 3 -3 4 -12 1 -19z m-5523 -17 c8 -12 -21 -34 -34 -26 -8 5 -8 11 1 21 13
+                16 25 18 33 5z m44 -362 c114 -335 202 -619 283 -909 37 -135 84 -303 104
+                -375 35 -128 64 -242 144 -580 78 -325 90 -381 105 -463 13 -76 12 -87 -2
+                -115 -10 -18 -21 -35 -27 -39 -5 -4 -54 -5 -110 -4 -55 2 -414 4 -797 5 -811
+                1 -737 -11 -695 114 14 40 54 164 90 277 37 113 101 313 143 445 42 132 89
+                283 104 335 16 52 49 156 73 230 59 175 206 635 247 770 77 253 114 354 159
+                440 45 86 71 122 85 117 6 -2 48 -113 94 -248z m-431 -551 c-3 -8 -6 -5 -6 6
+                -1 11 2 17 5 13 3 -3 4 -12 1 -19z m5470 -130 c-3 -8 -6 -5 -6 6 -1 11 2 17 5
+                13 3 -3 4 -12 1 -19z m-5736 -684 c-5 -16 -10 -21 -10 -12 -1 18 10 51 15 45
+                2 -1 -1 -16 -5 -33z m-40 -135 c-5 -13 -10 -19 -10 -12 -1 15 10 45 15 40 3
+                -2 0 -15 -5 -28z m6978 -927 c1 -7 -3 -10 -9 -7 -5 3 -10 18 -9 33 0 24 1 25
+                9 7 5 -11 9 -26 9 -33z m-5686 -97 c64 -10 66 -20 4 -23 -29 -1 -74 -6 -102
+                -12 -96 -19 -532 -51 -770 -57 -264 -6 -449 6 -560 36 -61 17 -109 46 -101 60
+                6 9 1472 5 1529 -4z m-1558 -25 c23 -36 99 -75 170 -90 261 -52 784 -33 1355
+                50 74 11 159 20 188 20 48 0 52 -2 52 -23 0 -43 -102 -196 -199 -299 -85 -90
+                -182 -168 -208 -168 -6 0 -16 -7 -23 -15 -7 -8 -30 -20 -51 -27 -22 -6 -39
+                -14 -39 -18 0 -18 -211 -50 -326 -50 -301 0 -586 114 -788 315 -79 79 -236
+                297 -236 328 0 4 19 7 43 7 36 0 45 -5 62 -30z m5605 -63 c83 -71 198 -92 500
+                -92 124 0 279 6 345 13 284 30 402 45 600 78 116 20 230 38 255 40 113 12 89
+                -39 -111 -236 -306 -301 -748 -405 -1153 -269 -171 57 -310 145 -424 268 -55
+                60 -152 205 -152 228 0 10 15 27 33 39 l32 21 16 -27 c9 -14 36 -43 59 -63z
+                m1543 82 c-30 -30 -283 -80 -543 -106 -256 -26 -743 -25 -855 1 -66 15 -86 25
+                -117 56 -21 21 -38 43 -38 49 0 8 212 11 782 11 573 0 779 -3 771 -11z m60
+                -46 c-7 -2 -19 -2 -25 0 -7 3 -2 5 12 5 14 0 19 -2 13 -5z m-6225 -610 c-16
+                -2 -40 -2 -55 0 -16 2 -3 4 27 4 30 0 43 -2 28 -4z m2779 -555 c-3 -7 -5 -2
+                -5 12 0 14 2 19 5 13 2 -7 2 -19 0 -25z m-300 -140 c-3 -8 -6 -5 -6 6 -1 11 2
+                17 5 13 3 -3 4 -12 1 -19z"/>
+                <path d="M7713 2703 c170 -2 444 -2 610 0 166 1 28 2 -308 2 -335 0 -471 -1
+                -302 -2z"/>
+                <path d="M2268 6123 c7 -3 16 -2 19 1 4 3 -2 6 -13 5 -11 0 -14 -3 -6 -6z"/>
+                <path d="M6158 963 c7 -3 16 -2 19 1 4 3 -2 6 -13 5 -11 0 -14 -3 -6 -6z"/>
+            </g>
+        </svg>
+        <div class="container">
+            <h1>Cara Black</h1>
+            <p>Legal Consulting Services | Attorney & Notary</p>
+        </div>
+    </section>
+
+    <section id="about">
+        <div class="container">
+            <h2 class="section-title">About</h2>
+            <div class="about-content">
+                <p>Cara Black is a qualified Attorney and Notary with extensive experience in providing comprehensive legal consulting services. With expertise spanning practice management, notarial services, community schemes, sectional titles, and dispute resolution, Cara offers professional, reliable legal solutions tailored to your needs.</p>
+            </div>
+        </div>
+    </section>
+
+    <section id="services">
+        <div class="container">
+            <h2 class="section-title">Our Services</h2>
+            <div class="services-grid">
+                <div class="service-card">
+                    <h3>Notarial Services</h3>
+                    <ul>
+                        <li>Antenuptial contracts</li>
+                        <li>Authentication and Apostilles</li>
+                    </ul>
+                </div>
+                <div class="service-card">
+                    <h3>CCMA Disputes</h3>
+                    <ul>
+                        <li>Employment dispute resolution</li>
+                        <li>Labour law consultations</li>
+                    </ul>
+                </div>
+
+                <div class="service-card">
+                    <h3>Community Schemes & Sectional Titles</h3>
+                    <p><strong>Community Schemes:</strong> Expert legal services for homeowners' associations, body corporates, and community scheme governance and compliance.</p>
+                    <p style="margin-top: 1rem;"><strong>Sectional Titles:</strong> Comprehensive legal support for sectional title developments, including registration, management rules, and dispute resolution.</p>
+                </div>
+
+                <div class="service-card full-width">
+                    <h3>Practice Management Services</h3>
+                    <ul>
+                        <li>Company / Practice Establishment</li>
+                        <li>Reviews of vendor and supplier agreements (day to day agreements)</li>
+                        <li>Tender reviews</li>
+                        <li>POPI Compliance (registration with the information regulator, submission of annual PAIA report, employee training, privacy policy, consent forms)</li>
+                        <li>Training (labour law, general legal compliance within the medical practice industry, privacy and data protection)</li>
+                        <li>Employment agreements, policies and HR compliance</li>
+                        <li>Employee management (discipline, performance, CCMA disputes. Chair internal enquiries)</li>
+                    </ul>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section id="contact">
+        <div class="container">
+            <h2 class="section-title">Contact</h2>
+            <div class="contact-info">
+                <div class="contact-item">
+                    <h3>Email</h3>
+                    <p><a href="mailto:info@carablack.co.za">info@carablack.co.za</a></p>
+                </div>
+                <div class="contact-item">
+                    <h3>Phone</h3>
+                    <p><a href="tel:+27123456789">+27 12 345 6789</a></p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <footer>
+        <div class="container">
+            <p>&copy; 2024 Cara Black. All rights reserved.</p>
+        </div>
+    </footer>
+</body>
+</html>
